@@ -1,0 +1,39 @@
+# Environment files: never commit real values
+.env
+.env.*
+!.env.example
+
+# Corpus, eval runs, exports and reports
+data/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Node and Next.js
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+.vercel/
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Backups and keys
+*.bak
+*.pem
+*.key
