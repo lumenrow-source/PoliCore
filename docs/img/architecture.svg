@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 690" width="1000" height="690" role="img" aria-labelledby="t d" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="t">PoliCore architecture</title>
+  <desc id="d">Three layers. An operator loads documents through the ingest pipeline into Postgres with pgvector. The web app checks access, prepares the question, retrieves passages, writes a cited answer, filters it as it streams, logs it and signs it.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <!-- card -->
+  <rect x="1" y="1" width="998" height="688" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="2"/>
+  <text x="30" y="42" font-size="20" font-weight="700" fill="#0f172a">PoliCore architecture</text>
+  <text x="970" y="42" font-size="13" fill="#475569" text-anchor="end">Answers come only from documents an operator has loaded</text>
+
+  <!-- band 1: ingest -->
+  <rect x="30" y="62" width="940" height="146" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="50" y="88" font-size="15" font-weight="700" fill="#1d4ed8">1 · Ingest</text>
+  <text x="134" y="88" font-size="13" fill="#475569">Python, run by an operator. Uses the ingest role: reads and writes content, cannot see logs.</text>
+
+  <g font-size="15" font-weight="600" fill="#0f172a" text-anchor="middle">
+    <rect x="50" y="108" width="168" height="76" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="134" y="140">Ledger and files</text>
+    <rect x="233" y="108" width="168" height="76" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="317" y="140">Plan</text>
+    <rect x="416" y="108" width="168" height="76" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="500" y="140">Chunk</text>
+    <rect x="599" y="108" width="168" height="76" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="683" y="140">Embed</text>
+    <rect x="782" y="108" width="168" height="76" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="866" y="140">Write</text>
+  </g>
+  <g font-size="12.5" fill="#475569" text-anchor="middle">
+    <text x="134" y="161">CSV · md, docx, pdf</text>
+    <text x="317" y="161">match files to the ledger</text>
+    <text x="500" y="161">keep headings, PDF pages</text>
+    <text x="683" y="161">embeddings API</text>
+    <text x="866" y="161">per-document transaction</text>
+  </g>
+  <g stroke="#334155" stroke-width="1.6" fill="none" marker-end="url(#a)">
+    <path d="M218 146 H231"/>
+    <path d="M401 146 H414"/>
+    <path d="M584 146 H597"/>
+    <path d="M767 146 H780"/>
+  </g>
+
+  <!-- band 2: database -->
+  <rect x="30" y="258" width="940" height="146" rx="10" fill="#f5f3ff" stroke="#ddd6fe"/>
+  <text x="50" y="284" font-size="15" font-weight="700" fill="#6d28d9">2 · Postgres with pgvector</text>
+  <text x="254" y="284" font-size="13" fill="#475569">Role grants are the main security boundary.</text>
+
+  <g font-size="15" font-weight="600" fill="#0f172a" text-anchor="middle">
+    <rect x="50" y="304" width="168" height="76" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="134" y="336">Invites, rate limits</text>
+    <rect x="416" y="304" width="168" height="76" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="500" y="330">Vector search</text>
+    <rect x="599" y="304" width="168" height="76" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="683" y="330">Content</text>
+    <rect x="782" y="304" width="168" height="76" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="866" y="336">Logs and feedback</text>
+  </g>
+  <g font-size="12.5" fill="#475569" text-anchor="middle">
+    <text x="134" y="357">through functions only</text>
+    <text x="500" y="349">match_chunks function,</text>
+    <text x="500" y="365">superseded excluded</text>
+    <text x="683" y="349">topics, documents,</text>
+    <text x="683" y="365">chunks, claims, decisions</text>
+    <text x="866" y="357">web can insert, not read</text>
+  </g>
+  <!-- content feeds search -->
+  <path d="M599 342 H586" stroke="#334155" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+
+  <!-- ingest write -> content -->
+  <path d="M866 184 V233 H683 V302" stroke="#334155" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+  <text x="774" y="227" font-size="12.5" fill="#475569" text-anchor="middle">store</text>
+
+  <!-- band 3: web app -->
+  <rect x="30" y="454" width="940" height="146" rx="10" fill="#ecfdf5" stroke="#a7f3d0"/>
+
+  <g font-size="15" font-weight="600" fill="#0f172a" text-anchor="middle">
+    <rect x="50" y="472" width="168" height="76" rx="8" fill="#ffffff" stroke="#10b981" stroke-width="1.5"/>
+    <text x="134" y="504">Access gate</text>
+    <rect x="233" y="472" width="168" height="76" rx="8" fill="#ffffff" stroke="#10b981" stroke-width="1.5"/>
+    <text x="317" y="504">Prepare question</text>
+    <rect x="416" y="472" width="168" height="76" rx="8" fill="#ffffff" stroke="#10b981" stroke-width="1.5"/>
+    <text x="500" y="498">Retrieve</text>
+    <rect x="599" y="472" width="168" height="76" rx="8" fill="#ffffff" stroke="#10b981" stroke-width="1.5"/>
+    <text x="683" y="504">Answer</text>
+    <rect x="782" y="472" width="168" height="76" rx="8" fill="#ffffff" stroke="#10b981" stroke-width="1.5"/>
+    <text x="866" y="504">Filter and stream</text>
+  </g>
+  <g font-size="12.5" fill="#475569" text-anchor="middle">
+    <text x="134" y="525">invite, session, limits</text>
+    <text x="317" y="525">rewrite follow-up, embed</text>
+    <text x="500" y="517">search, boost by stage,</text>
+    <text x="500" y="533">add topic bundle</text>
+    <text x="683" y="525">numbered citations</text>
+    <text x="866" y="525">then log, then sign</text>
+  </g>
+  <g stroke="#334155" stroke-width="1.6" fill="none" marker-end="url(#a)">
+    <path d="M218 510 H231"/>
+    <path d="M401 510 H414"/>
+    <path d="M584 510 H597"/>
+    <path d="M767 510 H780"/>
+  </g>
+  <text x="50" y="582" font-size="15" font-weight="700" fill="#047857">3 · Web app</text>
+  <text x="152" y="582" font-size="13" fill="#475569">Next.js. Uses the web role: reads content, inserts logs, cannot read them back.</text>
+
+  <!-- web <-> database -->
+  <g stroke="#334155" stroke-width="1.6" fill="none">
+    <path d="M134 470 V382" marker-end="url(#a)"/>
+    <path d="M500 470 V382" marker-start="url(#a)" marker-end="url(#a)"/>
+    <path d="M866 470 V382" marker-end="url(#a)"/>
+  </g>
+  <g font-size="12.5" fill="#475569">
+    <text x="144" y="433">check and count</text>
+    <text x="510" y="433">vector in, passages out</text>
+    <text x="876" y="426">insert only,</text>
+    <text x="876" y="442">version-stamped</text>
+  </g>
+
+  <!-- footer -->
+  <g font-size="13" fill="#475569">
+    <text x="30" y="632"><tspan font-weight="700" fill="#0f172a">Outside services:</tspan> an embeddings API (ingest and questions) and a language model (follow-up rewrite and answers).</text>
+    <text x="30" y="658"><tspan font-weight="700" fill="#0f172a">Evals:</tspan> retrieval scoring (hit@k, MRR) and a replay of test questions against a deployed instance for a person to review.</text>
+  </g>
+</svg>

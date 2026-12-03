@@ -49,34 +49,7 @@ Until the code release lands, read these pages as a design description, not as s
 
 ## Architecture
 
-```mermaid
-flowchart LR
-  subgraph Ingest["Ingest (Python, run by an operator)"]
-    L[Ledger CSV] --> P[Plan]
-    S[Source files<br/>md, docx, pdf] --> C[Scan for drafting leftovers]
-    S --> K[Chunk]
-    K --> E[Embed]
-    P --> E
-    E --> W[Write in one transaction<br/>per document]
-  end
-  subgraph DB["Postgres + pgvector"]
-    T[(documents, chunks,<br/>claims, decisions)]
-    F[match_chunks]
-    G[(chat_logs, feedback)]
-  end
-  subgraph Web["Web app (Next.js)"]
-    Q[Question] --> R[Condense follow-up]
-    R --> V[Embed question]
-    V --> F
-    F --> B[Boost by stage,<br/>add topic bundle]
-    B --> A[Answer with numbered citations]
-    A --> X[Strip markers and<br/>non-citation brackets]
-    X --> O[Stream to the reader]
-    X --> G
-  end
-  W --> T
-  T --> F
-```
+[![PoliCore architecture](docs/img/architecture.svg)](docs/img/architecture.svg)
 
 The path a source takes, in order:
 
