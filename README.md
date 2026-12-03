@@ -2,12 +2,12 @@
 
 PoliCore is a retrieval-augmented question-and-answer engine for policy research. It answers only from a corpus you load, cites its sources by number, and says so when the corpus does not cover a question.
 
-## In plain words
+## What it does
 
 If you ask a general chatbot a question, it answers from everything it has ever read. It
 sounds confident whether or not it's right, and you can't see where the answer came from.
 
-PoliCore works the other way round. You give it a set of documents you trust, and it
+PoliCore works the other way around. You give it a set of documents you trust, and it
 answers questions from those documents only.
 
 - **It shows its sources.** Each answer carries numbered references to the passages it

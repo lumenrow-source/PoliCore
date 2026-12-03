@@ -34,7 +34,7 @@ Agents never built against the real database.
 - A test fixture runs before every test. It points the env-file setting at a file that does not exist and unsets the database URL variables. A test cannot fall through to the real env file and reach a live database.
 - The loader's offline dry run plans a load from the files alone. It opens no database connection and does not read the env file.
 - The operator tools print the target, host and database name. They never print a connection string or a password.
-- CI runs a secret scanner over the full git history on every push and pull request.
+- The CI workflow is set up to run a secret scanner over the full git history on every push and pull request.
 
 The rest is process: secrets lived in a local env file that agents were told never to open. The code enforces part of this. The process covers the rest.
 
